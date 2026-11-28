@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Friday 27 November 2026</title>
+<style>
+  :root {
+    --paper: #f8f2e2; --cardbg: #fffdf6; --ink: #17181c; --grey: #55565e;
+    --faint: #8a7f63; --hair: #d8cdb2; --rule: #c9bd9c;
+    --red: #b3202a; --gold: #8a6d1a;
+    --c-eu: #2f4d8f; --c-me: #b5601a; --c-af: #2f8a45; --c-as: #7a46b5;
+    --c-am: #1f7bc4; --c-oc: #0f8f99; --c-sa: #a03a6e;
+    --b-conf: #1f5fa8; --b-off: #1f6b3a; --b-rep: #b5651d; --b-claim: #c62b2b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body { position: relative; background: var(--paper); color: var(--ink);
+         font-family: "DejaVu Sans", sans-serif; }
+
+  /* ---------- masthead band ---------- */
+  .mast { position: absolute; left: 0; top: 0; width: 1024px; height: 206px; padding: 8px 14px 0; }
+  .kicker { font-size: 11px; font-weight: 900; letter-spacing: .32em; color: var(--red); line-height: 1; }
+  .kicker .right { float: right; letter-spacing: .12em; color: var(--grey); font-size: 10px; }
+  h1.title { font-family: "DejaVu Serif", serif; font-size: 43px; font-weight: 900;
+             line-height: 1.1; letter-spacing: -.5px; margin-top: 3px; white-space: nowrap; }
+  .deck { font-family: "DejaVu Serif", serif; font-style: italic; font-weight: 700;
+          font-size: 12.5px; line-height: 1.35; color: #33343a; margin-top: 3px; white-space: nowrap; }
+  .deck b { color: var(--red); }
+  .metabar { display: flex; justify-content: space-between; align-items: center;
+             border-top: 2.5px solid var(--ink); border-bottom: 1px solid var(--ink);
+             margin-top: 4px; padding: 2px 0; }
+  .counts { font-size: 11.5px; font-weight: 900; letter-spacing: .06em; line-height: 1; white-space: nowrap; }
+  .counts span { color: var(--red); }
+  .chips { display: flex; gap: 5px; }
+  .chip { font-size: 8.5px; font-weight: 800; letter-spacing: .03em; color: #fff;
+          padding: 3px 5px; border-radius: 2px; white-space: nowrap; line-height: 1; }
+  .dayline { display: flex; align-items: stretch; margin-top: 3px; }
+  .daylabel { flex: none; width: 92px; font-size: 10px; font-weight: 900; line-height: 1.2;
+              letter-spacing: .08em; color: var(--red); padding-top: 2px; }
+  .daycell { flex: 1; border-left: 2px solid var(--red); padding: 0 6px 0 5px; }
+  .daycell b { display: block; font-size: 10px; font-weight: 900; line-height: 1.1; }
+  .daycell span { font-size: 8.6px; font-weight: 600; line-height: 1.2; color: var(--grey); }
+  .figures { display: flex; margin-top: 3px; border-top: 1px solid var(--rule); padding-top: 3px; }
+  .figcell { flex: 1; text-align: center; }
+  .figcell b { display: block; font-family: "DejaVu Serif", serif; font-size: 19px; font-weight: 900; line-height: 1; }
+  .figcell span { font-size: 8.4px; font-weight: 600; line-height: 1.15; color: var(--grey); }
+
+  /* ---------- story tiles ---------- */
+  .tile { position: absolute; background: var(--cardbg); border: 1px solid var(--hair);
+          border-top: 3.5px solid var(--rc); overflow: hidden;
+          display: flex; flex-direction: column; }
+  .tile svg.art { display: block; width: 100%; flex: none; }
+  .tile .txt { padding: 3px 6px 2px; }
+  .kicker2 { display: flex; justify-content: space-between; align-items: center; gap: 4px;
+             font-size: 8.8px; font-weight: 900; letter-spacing: .03em; color: var(--rc);
+             line-height: 1; white-space: nowrap; }
+  .num { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: var(--ink);
+         color: #fff; font-size: 8.5px; font-weight: 900; line-height: 13px; text-align: center;
+         margin-right: 3px; letter-spacing: 0; }
+  .badge { font-size: 7.4px; font-weight: 900; letter-spacing: .04em; color: #fff;
+           padding: 2px 3px 1px; border-radius: 2px; line-height: 1; }
+  .tile h3 { font-size: 10.5px; font-weight: 800; line-height: 1.15; margin-top: 3px; letter-spacing: -.1px; }
+  .tile p { font-size: 8.5px; font-weight: 500; line-height: 1.2; color: var(--grey); margin-top: 2px; }
+  .tile .src { font-size: 8px; font-weight: 700; line-height: 1.2; color: var(--faint); margin-top: 2px; letter-spacing: .02em; }
+  .tile.big h3 { font-family: "DejaVu Serif", serif; font-size: 15px; font-weight: 900; line-height: 1.12; letter-spacing: 0; }
+  .tile.big p { font-size: 10px; font-weight: 500; line-height: 1.25; }
+  .tile.big .num { background: var(--red); }
+  .tile.big .kicker2 { font-size: 9.5px; }
+
+  /* ---------- lower band ---------- */
+  .lower { position: absolute; left: 0; top: 720px; width: 1024px; height: 268px;
+           padding: 0 14px; display: flex; gap: 12px; }
+  .col-map { flex: none; width: 316px; }
+  .col-list { flex: 1; }
+  h2.sect { font-size: 11px; font-weight: 900; letter-spacing: .1em; line-height: 1;
+            border-bottom: 2px solid var(--ink); padding-bottom: 3px; margin-bottom: 4px; }
+  h2.sect span { color: var(--red); }
+  #worldmap { display: block; background: #dce8f0; border: 1px solid #b9c4c9; }
+  .mapcap { font-size: 8.4px; font-weight: 600; line-height: 1.25; color: var(--grey); margin-top: 3px; }
+  .datebox { margin-top: 6px; border: 1.5px solid var(--red); background: #fdf3ee; padding: 3px 7px; }
+  .datebox h2.sect { border-bottom-color: var(--red); color: var(--red); }
+  .datebox .it { font-size: 9.4px; font-weight: 600; line-height: 1.28; padding: 0;
+                 border-bottom: 1px dotted #d8b9b0; }
+  .datebox .it:last-child { border-bottom: 0; }
+  .datebox .it b { color: var(--red); }
+  .alsolist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  .alsolist .it { font-size: 10px; font-weight: 600; line-height: 1.28; padding: 2.5px 0;
+                  border-bottom: 1px dotted #d3ccbb; }
+  .alsolist .it .n { color: var(--red); font-weight: 900; margin-right: 3px; }
+  .alsolist .it b { font-weight: 900; font-size: 9px; color: var(--grey); letter-spacing: .02em; }
+
+  /* ---------- footer ---------- */
+  .footbar { position: absolute; left: 14px; right: 14px; bottom: 6px;
+             border-top: 2px solid var(--ink); padding-top: 4px;
+             font-size: 8.6px; font-weight: 600; line-height: 1.35; color: var(--grey);
+             display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .footbar .legend { white-space: nowrap; flex: none; }
+  .footbar .legend b { color: #fff; padding: 1px 3px; border-radius: 2px; font-size: 8.2px; margin-left: 3px; }
+  .footbar .note { text-align: right; color: var(--ink); white-space: nowrap; flex: none; }
+</style>
+</head>
+<body>
+<div class="mast">
+  <div class="kicker">THE WORLD IN ONE DAY<span class="right">FRIDAY · TIMES AS REPORTED</span></div>
+  <h1 class="title">Friday 27 November 2026</h1>
+  <div class="deck">Final votes in New Zealand <b>·</b> alliance talks open in Islamabad <b>·</b> a marathon chess draw</div>
+  <div class="metabar">
+    <div class="counts"><span>37</span> STORIES &nbsp;·&nbsp; <span>6</span> REGIONS &nbsp;·&nbsp; <span>9</span> FIELDS</div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="dayline"><div class="daylabel">THE DAY<br>AS REPORTED</div><div style="display:flex;flex:1" id="dayline"></div></div>
+  <div class="figures"><div class="daylabel">THE DAY<br>IN FIGURES</div><div style="display:flex;flex:1" id="figures"></div></div>
+</div>
+<div id="tiles"></div>
+<div class="lower">
+  <div class="col-map">
+    <h2 class="sect">WHERE IT HAPPENED</h2>
+    <svg id="worldmap" width="316" height="96"></svg>
+    <div class="mapcap">Pins match the cards; 3 (chess) has no single site.</div>
+    <div class="datebox">
+      <h2 class="sect">DATE CHECK — LEFT OUT</h2>
+      <div id="datecheck"></div>
+    </div>
+  </div>
+  <div class="col-list">
+    <h2 class="sect">ALSO ON FRIDAY <span>— 16–37</span></h2>
+    <div class="alsolist" id="alsolist"></div>
+  </div>
+</div>
+<div class="footbar">
+  <span class="legend">BADGES <b style="background:var(--b-conf)">CONFIRMED</b> 2+ outlets <b style="background:var(--b-off)">OFFICIAL</b> on the record <b style="background:var(--b-rep)">REPORTED</b> as reported <b style="background:var(--b-claim)">CLAIM</b> one side's account</span>
+  <span class="note">Every story happened or was first reported on Friday 27 November 2026.<br>Original drawings — no photos, no AI images.</span>
+</div>
+<script>
+const REGION = { EU: 'var(--c-eu)', ME: 'var(--c-me)', AF: 'var(--c-af)', AS: 'var(--c-as)',
+                 AM: 'var(--c-am)', OC: 'var(--c-oc)', SA: 'var(--c-sa)' };
+const BADGE = { F: ['CONFIRMED', 'var(--b-conf)'], O: ['OFFICIAL', 'var(--b-off)'],
+                R: ['REPORTED', 'var(--b-rep)'], C: ['CLAIM', 'var(--b-claim)'] };
+const svgText = (x, y, size, color, label, anchor = 'middle', weight = 900) =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="DejaVu Sans" font-weight="${weight}" font-size="${size}" fill="${color}">${label}</text>`;
+
+// Flat vector scenes, drawn in code. Lead tiles use a 280x56 canvas (shown 52px
+// tall); small tiles use 200x30 (shown 26px). All lettering sits well inside
+// the canvas so the slice crop never clips it.
+const ART = {
+  nz: `<svg viewBox="0 0 280 56">
+    <rect width="280" height="56" fill="#e9eef4"/>
+    <rect x="16" y="22" width="70" height="26" rx="2" fill="#0f8f99" stroke="#14161b" stroke-width="1.5"/>
+    <rect x="16" y="18" width="70" height="5" fill="#14161b"/>
+    <rect x="30" y="4" width="42" height="16" rx="1" fill="#fff" stroke="#14161b" transform="rotate(-6 51 12)"/>
+    <path d="M38 11 l5 4 M44 9 l3 6" stroke="#0f8f99" stroke-width="1.6" transform="rotate(-6 51 12)"/>
+    ${svgText(152, 26, 24, '#0f8f99', '67')}${svgText(152, 42, 10, '#14161b', 'OF 131 SEATS')}
+    ${svgText(250, 26, 11, '#b3202a', 'FINAL')}${svgText(250, 42, 9, '#55565e', 'COUNT', 'middle', 800)}
+  </svg>`,
+  islamabad: `<svg viewBox="0 0 280 56">
+    <rect width="280" height="56" fill="#e9eef4"/>
+    <g transform="translate(16 8)"><rect width="70" height="40" fill="#01411c"/><rect width="17" height="40" fill="#fff"/><path d="M50 15 a8 8 0 1 0 6 14 a6.5 6.5 0 1 1 -6 -14" fill="#fff"/><path d="M58 19 l1.7 4.3 4.6 .3 -3.6 2.9 1.1 4.5 -3.8 -2.5 -3.8 2.5 1.1 -4.5 -3.6 -2.9 4.6 -.3 z" fill="#fff"/></g>
+    <g transform="translate(106 8)"><rect width="70" height="40" fill="#006c35"/><path d="M13 15 h44 M13 21 h44 M13 27 h44 M13 33 h30" stroke="#fff" stroke-width="2.4"/></g>
+    <g transform="translate(196 8)"><rect width="70" height="40" fill="#e30a17"/><path d="M44 15 a8 8 0 1 0 6 14 a6.5 6.5 0 1 1 -6 -14" fill="#fff"/><path d="M52 19 l1.7 4.3 4.6 .3 -3.6 2.9 1.1 4.5 -3.8 -2.5 -3.8 2.5 1.1 -4.5 -3.6 -2.9 4.6 -.3 z" fill="#fff"/></g>
+  </svg>`,
+  chess: `<svg viewBox="0 0 280 56">
+    <rect width="280" height="56" fill="#f1ecf8"/>
+    <g>${[0,1,2,3,4,5,6,7].map(c => [0,1,2,3].map(r => `<rect x="${16 + c * 11}" y="${8 + r * 11}" width="11" height="11" fill="${(c + r) % 2 ? '#14161b' : '#fff'}" stroke="#999" stroke-width=".5"/>`).join('')).join('')}</g>
+    <g transform="translate(128 10)"><path d="M0 26 L6 4 L12 12 L18 2 L24 12 L30 4 L36 26 Z" fill="#fff" stroke="#14161b" stroke-width="1.6"/><rect x="-2" y="26" width="40" height="5" fill="#14161b"/><circle cx="6" cy="2" r="2.4" fill="#14161b"/><circle cx="18" cy="0" r="2.4" fill="#14161b"/><circle cx="30" cy="2" r="2.4" fill="#14161b"/></g>
+    <g transform="translate(184 12)"><circle cx="10" cy="8" r="7" fill="#14161b"/><path d="M3 14 L17 14 L15 28 L5 28 Z" fill="#14161b"/></g>
+    ${svgText(242, 24, 12, '#b3202a', 'GAME 3')}${svgText(242, 40, 10, '#14161b', 'DRAW', 'middle', 800)}
+  </svg>`,
+  karachi: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#f3e6cf"/>
+    <g transform="rotate(-14 60 20)"><rect x="34" y="6" width="52" height="20" fill="#8a7f63" stroke="#14161b"/><rect x="42" y="11" width="8" height="6" fill="#d5c7a8"/><rect x="56" y="11" width="8" height="6" fill="#d5c7a8"/><rect x="70" y="11" width="8" height="6" fill="#d5c7a8"/></g>
+    <g fill="#c9b79a"><circle cx="96" cy="22" r="4"/><circle cx="104" cy="25" r="3"/><circle cx="88" cy="25" r="3"/></g>
+    <path d="M96 18 q4 -6 0 -10 M104 20 q5 -5 1 -10" stroke="#6b6e75" stroke-width="1.6" fill="none" opacity=".6"/>
+    ${svgText(160, 14, 13, '#b3202a', '3 DEAD')}${svgText(160, 25, 8, '#14161b', '14 HURT')}
+  </svg>`,
+  blackfriday: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#f6e8e8"/>
+    <g transform="rotate(-12 50 15)"><path d="M20 6 h52 v18 h-52 l-10 -9 z" fill="#ffcf5a" stroke="#14161b" stroke-width="1.4"/><circle cx="26" cy="15" r="2.6" fill="#fff" stroke="#14161b"/>${svgText(52, 19, 10, '#14161b', 'SALE')}</g>
+    <path d="M24 4 L76 26 M76 4 L24 26" stroke="#b3202a" stroke-width="2.4"/>
+    ${svgText(150, 14, 11, '#b3202a', 'SAME PRICE')}${svgText(150, 25, 8, '#55565e', 'HALF THE DEALS', 'middle', 800)}
+  </svg>`,
+  tata: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#efe6d4"/>
+    <path d="M22 6 L52 14 H6 Z" fill="#cbbfa6" stroke="#14161b" stroke-width="1.2"/>
+    <g fill="#cbbfa6" stroke="#14161b" stroke-width="1"><rect x="12" y="14" width="5" height="12"/><rect x="26" y="14" width="5" height="12"/><rect x="40" y="14" width="5" height="12"/><rect x="54" y="14" width="5" height="12"/><rect x="8" y="26" width="56" height="3"/></g>
+    <rect x="96" y="6" width="88" height="18" rx="2" fill="#fff" stroke="#14161b"/>
+    ${svgText(140, 19, 12, '#b3202a', 'HIGH COURT')}
+  </svg>`,
+  chinaborder: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#dbe9f4"/>
+    <path d="M0 30 L34 8 L62 30 Z" fill="#8fa3b8"/><path d="M44 30 L84 4 L124 30 Z" fill="#6b8296"/><path d="M100 30 L136 12 L172 30 Z" fill="#8fa3b8"/>
+    <g transform="translate(84 2)"><path d="M0 0 h16 v10 h-16 z" fill="#de2910"/><path d="M2 2 l2 1.4 2 -1.4 -1.2 2 1.8 1.2 -2.2 .2 -.4 2.2 -1 -2 -2.2 -.2 1.8 -1.2 z" fill="#ffde00" transform="scale(.8)"/></g>
+    ${svgText(168, 14, 10, '#1f6b3a', 'GENERALLY')}${svgText(168, 25, 10, '#1f6b3a', 'STABLE')}
+  </svg>`,
+  cricket: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#e6f2e7"/>
+    <g transform="rotate(28 40 16)"><rect x="30" y="4" width="9" height="22" rx="2" fill="#c9a06a" stroke="#14161b"/></g>
+    <circle cx="62" cy="12" r="6" fill="#b3202a" stroke="#fff" stroke-width="1"/>
+    <path d="M56 12 h12 M62 6 v12" stroke="#fff" stroke-width="1"/>
+    ${svgText(140, 20, 22, '#1f6b3a', '204')}
+    ${svgText(186, 14, 8, '#55565e', 'OFF 53', 'middle', 800)}${svgText(186, 25, 8, '#55565e', 'BALLS', 'middle', 800)}
+  </svg>`,
+  flipkart: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#e9eef4"/>
+    <rect x="16" y="8" width="46" height="18" fill="#c9a06a" stroke="#14161b"/><path d="M16 12 L39 17 L62 12" stroke="#14161b" stroke-width="1.4" fill="none"/><path d="M39 17 V26" stroke="#14161b" stroke-width="1.4"/>
+    <path d="M84 6 V20 M84 20 L77 13 M84 20 L91 13" stroke="#b3202a" stroke-width="2.4" fill="none"/>
+    ${svgText(150, 14, 11, '#14161b', 'CEO STEPS')}${svgText(150, 25, 11, '#b3202a', 'DOWN')}
+  </svg>`,
+  allblacks: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#eef0ea"/>
+    <path d="M52 5 L74 8 L84 14 L76 18 L70 26 L48 26 L42 18 L34 14 L44 8 Z" fill="#14161b"/>
+    <path d="M59 12 l1.6 4 4.4 .2 -3.4 2.8 1.2 4.2 -3.8 -2.4 -3.8 2.4 1.2 -4.2 -3.4 -2.8 4.4 -.2 z" fill="#fff"/>
+    ${svgText(150, 14, 11, '#14161b', 'FIRST TIME')}${svgText(150, 25, 11, '#b3202a', 'CAPTAIN')}
+  </svg>`,
+  huang: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#e9eef4"/>
+    <rect x="14" y="5" width="34" height="20" rx="3" fill="#14213d" stroke="#14161b"/><rect x="22" y="11" width="18" height="12" fill="#5ee38b"/>
+    ${svgText(58, 13, 10, '#14161b', 'NVDA', 'start')}${svgText(58, 25, 9, '#1f6b3a', 'CLEARED', 'start')}
+    <circle cx="150" cy="15" r="11" fill="none" stroke="#1f6b3a" stroke-width="2.6"/><path d="M143 15 l5 5 9 -10" stroke="#1f6b3a" stroke-width="2.6" fill="none"/>
+    ${svgText(182, 14, 9, '#1f6b3a', 'NO', 'middle', 800)}${svgText(182, 25, 9, '#1f6b3a', 'THREAT', 'middle', 800)}
+  </svg>`,
+  iit: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#eef0ea"/>
+    <path d="M16 26 V12 L40 4 L64 12 V26 Z" fill="#fff" stroke="#14161b" stroke-width="1.2"/><path d="M12 13 L40 3 L68 13 Z" fill="#c9b79a" stroke="#14161b"/>
+    <rect x="34" y="17" width="12" height="9" fill="#2f4d8f"/>
+    <g transform="translate(96 8)"><rect width="22" height="16" rx="3" fill="#c9cdd4" stroke="#14161b"/><circle cx="8" cy="8" r="2.4" fill="#1f5fa8"/><circle cx="16" cy="8" r="2.4" fill="#1f5fa8"/><path d="M11 0 V-4 M11 -4 h6" stroke="#14161b" stroke-width="1.6" fill="none"/></g>
+    ${svgText(158, 14, 13, '#b3202a', '6,000')}${svgText(158, 25, 8, '#14161b', 'NEW SEATS')}
+  </svg>`,
+  yemen: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#f6e8e8"/>
+    <path d="M40 26 V10" stroke="#8a6d1a" stroke-width="2"/><g fill="#d9a441"><ellipse cx="40" cy="8" rx="3" ry="5"/><ellipse cx="34" cy="12" rx="3" ry="4" transform="rotate(-30 34 12)"/><ellipse cx="46" cy="12" rx="3" ry="4" transform="rotate(30 46 12)"/></g>
+    <rect x="66" y="8" width="34" height="18" rx="2" fill="#fff" stroke="#14161b"/><path d="M83 10 v14 M76 17 h14" stroke="#b3202a" stroke-width="2.6"/>
+    ${svgText(150, 14, 11, '#b3202a', 'FOOD')}${svgText(150, 25, 11, '#14161b', 'CRISIS')}
+  </svg>`,
+  eu: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#dbe9f4"/>
+    <rect x="14" y="5" width="52" height="20" fill="#003399"/>
+    <g fill="#ffcc00">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => { const a = i * 30 * Math.PI / 180; return `<circle cx="${40 + 8 * Math.cos(a)}" cy="${15 + 6.5 * Math.sin(a)}" r="1.1"/>`; }).join('')}</g>
+    ${svgText(140, 20, 20, '#2f4d8f', '€1.6tn')}
+  </svg>`,
+  tariffs: `<svg viewBox="0 0 200 30">
+    <rect width="200" height="30" fill="#e9eef4"/>
+    <rect x="12" y="14" width="34" height="12" fill="#b3202a" stroke="#14161b"/><rect x="12" y="4" width="34" height="10" fill="#2f4d8f" stroke="#14161b"/><rect x="50" y="14" width="34" height="12" fill="#1f6b3a" stroke="#14161b"/>
+    <path d="M16 18 h26 M16 22 h26 M54 18 h26 M54 22 h26" stroke="#fff" stroke-width="1"/>
+    ${svgText(140, 20, 20, '#b3202a', '%')}
+    ${svgText(168, 14, 8, '#14161b', 'BEIJING', 'middle', 800)}${svgText(168, 25, 8, '#14161b', 'ANSWERS', 'middle', 800)}
+  </svg>`,
+};
+
+// Tiles: [no, region, badge, place, art, lead?, headline, deck, source, x, y, w, h]
+const TILES = [
+  [1, 'OC', 'O', 'WELLINGTON', 'nz', 1, "New Zealand's final count lands today",
+   'Official result released today, ~400,000 special votes counted; preliminary count gave the coalition 67 of 131.', 'REUTERS', 14, 210, 326, 152],
+  [2, 'SA', 'R', 'ISLAMABAD', 'islamabad', 1, 'Pakistan, Saudi Arabia and Turkey open alliance talks',
+   'Foreign ministers meet in Islamabad on Friday and Saturday for a trilateral session, sources say.', 'REUTERS', 348, 210, 326, 152],
+  [3, 'AS', 'F', 'WORLD CHESS CHAMPIONSHIP', 'chess', 1, 'Gukesh, Sindarov draw marathon Game 3',
+   'The longest game of the title match so far ends level; nothing separates the pair after three games.', 'INDIA TODAY · THE HINDU', 682, 210, 326, 152],
+  [4, 'SA', 'R', 'KARACHI', 'karachi', 0, 'Six-storey building collapses; 3 dead',
+   '14 hurt as rescuers search the rubble in Karachi.', 'DUNYA NEWS', 14, 368, 243, 112],
+  [5, 'OC', 'R', 'WELLINGTON', 'blackfriday', 0, "Black Friday 'deals' often no cheaper",
+   'Consumer NZ: half of tracked items cost the same or less at other times of year.', 'NEWSTALK ZB', 265, 368, 243, 112],
+  [6, 'SA', 'R', 'MUMBAI', 'tata', 0, 'Tata Trusts to fight Chandrasekaran in court',
+   "Trusts to move the High Court over the Tata Sons chairman's reappointment.", 'THE DAILY JAGRAN', 516, 368, 243, 112],
+  [7, 'AS', 'O', 'BEIJING', 'chinaborder', 0, "China calls India border areas 'generally stable'",
+   "Beijing's assessment as border talks continue.", 'THE DAILY JAGRAN', 767, 368, 243, 112],
+  [8, 'AS', 'F', 'DOHA', 'cricket', 0, 'Sooryavanshi, 19, smashes 204 off 53 balls',
+   'Unbeaten 204 for India A against the UAE in the Rising Stars cup.', 'EDUCATION TIMES', 14, 486, 243, 112],
+  [9, 'SA', 'R', 'BENGALURU', 'flipkart', 0, 'Flipkart chief to step down next month',
+   'Kalyan Krishnamurthy to leave the top job at the online retailer.', 'EDUCATION TIMES', 265, 486, 243, 112],
+  [10, 'OC', 'O', 'AUCKLAND', 'allblacks', 0, 'Barrett to captain All Blacks for first time',
+   "Geordie Barrett leads Sunday's rematch with England; Ratema starts at halfback.", 'NEWSTALK ZB', 516, 486, 243, 112],
+  [11, 'AM', 'R', 'WASHINGTON', 'huang', 0, "US: Huang's Nvidia return 'no security threat'",
+   "The administration's determination on the reinstated chief, first reported today.", 'DUNYA NEWS', 767, 486, 243, 112],
+  [12, 'SA', 'R', 'NEW DELHI', 'iit', 0, 'IITs plan 6,000 seats in AI, robotics, space',
+   'New places in specialised courses from 2027, the institutes say.', 'EDUCATION TIMES', 14, 604, 243, 112],
+  [13, 'ME', 'R', "SANA'A", 'yemen', 0, "Agencies warn Yemen's food crisis deepens",
+   'Food shortages and displacement grow, international agencies say.', 'JAGRAN JOSH', 265, 604, 243, 112],
+  [14, 'EU', 'R', 'BRUSSELS', 'eu', 0, 'EU leaders weigh €1.6tn budget and Ukraine aid',
+   'The 2028–34 budget and fresh support for Kyiv are on the table.', 'EDUCATION TIMES', 516, 604, 243, 112],
+  [15, 'AS', 'R', 'BEIJING', 'tariffs', 0, 'China answers proposed US tariffs',
+   'Beijing responds as Washington weighs fresh duties on China, the EU and India.', 'JAGRAN JOSH', 767, 604, 243, 112],
+];
+
+// Also on Friday, stories 16–37: [place, headline]
+const ALSO = [
+  ['GAZA', 'Fresh Israeli strikes raise ceasefire fears'],
+  ['DOHA', 'India A face Sri Lanka A in Rising Stars semi'],
+  ['WELLINGTON', 'NZ English curriculum on hold'],
+  ['AUCKLAND', 'Driver licence waits stretch to 80 days'],
+  ['DIGHA', "'Dham' tag to go from Jagannath temple"],
+  ['NEW DELHI', "Four students' Otomate heads to the US"],
+  ['DHAKA', "Nahid Islam hits back at BJP minister"],
+  ['JAIPUR', 'Rajasthan CET 12th-level admit cards out'],
+  ['NEW DELHI', 'NCRTC admit card; SBI clerk dates set'],
+  ['ISLAMABAD', 'Pakistan to mark Nov 25 as space day'],
+  ['MUZAFFARABAD', 'AJK backs talks with banned JAAC'],
+  ['ISLAMABAD', 'PTI leaders push Charter of Democracy'],
+  ['ISLAMABAD', 'PM Shehbaz orders NCCIA reforms'],
+  ['MUMBAI', 'Pankaj Advani wins Crucible Cup title'],
+  ['DOHA', 'Ayaan Vaziralli reaches QSF 5 final'],
+  ['SYDNEY', 'Kibori tied second at Australian PGA'],
+  ['JAKARTA', 'Search goes on for trapped gold miners'],
+  ['NEW DELHI', 'EPFO plans digital upgrade for Feb 2027'],
+  ['MUMBAI', 'US tariff plan worries Indian businesses'],
+  ['WELLINGTON', 'Opportunity Party holds balance'],
+  ['WELLINGTON', 'Greens post best-ever result, 16 seats'],
+  ['CHRISTCHURCH', 'Second Test: NZ host India, 11am'],
+];
+
+// Big stories from other days, deliberately left out: [headline, date]
+const DATECHECK = [
+  ['Bangkok refinery blast, 9 hurt', 'Thu 26 Nov'],
+  ['Russian ballistic strike hits Kyiv', 'Thu 26 Nov'],
+  ['Saudi intercepts 2 Houthi missiles', 'Thu 26 Nov'],
+  ['Kim vows to expand nuclear arsenal', 'Thu 26 Nov'],
+  ['Sinner ruled out of Australian Open', 'Thu 26 Nov'],
+  ['Ramaphosa wins Phala Phala court bid', 'Wed 25 Nov'],
+  ["Macy's 100th parade postponed in storm", 'Thu 26 Nov'],
+];
+
+const CHIPS = [['SOUTH ASIA', 'var(--c-sa)', 17], ['OCEANIA', 'var(--c-oc)', 9],
+               ['ASIA-PACIFIC', 'var(--c-as)', 7], ['MIDDLE EAST', 'var(--c-me)', 2],
+               ['EUROPE', 'var(--c-eu)', 1], ['NORTH AMERICA', 'var(--c-am)', 1]];
+const DAYLINE = [
+  ['00:26 IST', 'Gukesh, Sindarov draw Game 3'],
+  ['02:00 PKT', 'Karachi collapse kills 3'],
+  ['11:00 NZDT', '2nd Test starts in Christchurch'],
+  ['PM NZDT', 'NZ final election count out'],
+  ['FRI–SAT', 'Islamabad talks open'],
+  ['TODAY', 'Tata Trusts head to court'],
+  ['TODAY', 'Black Friday deals checked'],
+];
+const FIGURES = [
+  ['400,000', 'special votes in NZ final count'],
+  ['67', 'coalition seats of 131 (preliminary)'],
+  ['204', "Sooryavanshi's runs, off 53 balls"],
+  ['3', 'dead in Karachi collapse'],
+  ['6,000', 'new IIT seats planned'],
+  ['80', "days' wait for NZ licence tests"],
+];
+
+// ---------- assemble the page ----------
+document.getElementById('chips').innerHTML =
+  CHIPS.map(([label, color, count]) => `<span class="chip" style="background:${color}">${label} ${count}</span>`).join('');
+document.getElementById('dayline').innerHTML =
+  DAYLINE.map(([when, what]) => `<div class="daycell"><b>${when}</b><span>${what}</span></div>`).join('');
+document.getElementById('figures').innerHTML =
+  FIGURES.map(([big, small]) => `<div class="figcell"><b>${big}</b><span>${small}</span></div>`).join('');
+
+document.getElementById('tiles').innerHTML = TILES.map(t => {
+  const [n, region, badge, place, art, lead, headline, deck, source, x, y, w, h] = t;
+  const artH = lead ? 52 : 26;
+  const artSvg = ART[art].replace('<svg ',
+    `<svg class="art" style="height:${artH}px" preserveAspectRatio="xMidYMid slice" `);
+  const [badgeLabel, badgeColor] = BADGE[badge];
+  return `<div class="tile${lead ? ' big' : ''}" style="--rc:${REGION[region]};left:${x}px;top:${y}px;width:${w}px;height:${h}px">`
+    + artSvg
+    + `<div class="txt"><div class="kicker2"><span><span class="num">${n}</span>${place}</span>`
+    + `<span class="badge" style="background:${badgeColor}">${badgeLabel}</span></div>`
+    + `<h3>${headline}</h3><p>${deck}</p><div class="src">${source}</div></div></div>`;
+}).join('');
+
+document.getElementById('alsolist').innerHTML =
+  ALSO.map(([place, headline], i) => `<div class="it"><span class="n">${16 + i}</span><b>${place}</b> — ${headline}</div>`).join('');
+document.getElementById('datecheck').innerHTML =
+  DATECHECK.map(([headline, date]) => `<div class="it">${headline} <b>(${date})</b></div>`).join('');
+
+// ---------- small world map: equirectangular, lon -130..180, lat 75..-55 ----------
+const MW = 316, MH = 96;
+const toX = lon => (lon + 130) / 310 * MW;
+const toY = lat => (75 - lat) / 130 * MH;
+const CONTINENTS = [
+  // North America
+  [[-168,66],[-140,70],[-110,70],[-85,70],[-80,62],[-65,60],[-55,52],[-65,45],[-70,42],[-75,35],[-81,26],[-90,21],[-97,26],[-97,16],[-88,15],[-83,9],[-80,8],[-90,14],[-100,18],[-105,22],[-112,28],[-117,33],[-122,38],[-124,48],[-130,56],[-145,60],[-158,58],[-165,60]],
+  // South America
+  [[-80,9],[-72,12],[-62,10],[-52,5],[-50,0],[-44,-3],[-35,-8],[-38,-15],[-40,-22],[-48,-28],[-55,-35],[-60,-40],[-65,-45],[-68,-52],[-72,-50],[-74,-40],[-72,-30],[-70,-18],[-76,-14],[-81,-5],[-80,0]],
+  // Europe
+  [[-10,36],[-9,43],[-2,44],[-1,46],[-5,48],[2,51],[8,54],[8,57],[6,60],[10,62],[18,66],[25,70],[30,70],[40,68],[35,65],[30,60],[24,60],[22,64],[18,58],[14,54],[20,55],[26,56],[30,60],[36,58],[40,50],[38,45],[30,42],[26,40],[23,37],[22,40],[19,42],[15,40],[12,44],[8,44],[3,43],[0,38],[-6,36]],
+  // Africa
+  [[-17,15],[-16,25],[-10,31],[-6,34],[10,37],[11,33],[20,32],[30,31],[33,28],[35,22],[38,18],[43,12],[48,10],[51,11],[44,0],[40,-5],[40,-12],[38,-20],[35,-26],[30,-30],[25,-34],[19,-35],[17,-30],[14,-20],[12,-10],[9,-1],[9,4],[4,6],[-3,5],[-8,4],[-13,8],[-17,12]],
+  // Asia
+  [[30,42],[35,36],[36,33],[35,28],[39,21],[43,13],[48,14],[52,16],[57,20],[59,23],[56,26],[51,28],[49,30],[54,27],[58,25],[62,25],[66,25],[70,22],[73,16],[77,8],[80,13],[84,19],[88,22],[92,16],[96,16],[98,12],[100,8],[100,2],[103,1],[104,8],[108,11],[109,18],[110,20],[114,22],[118,25],[120,28],[122,31],[120,35],[119,38],[122,40],[126,38],[128,36],[130,40],[132,43],[136,44],[140,46],[142,50],[140,55],[142,59],[150,60],[156,60],[160,62],[162,66],[170,68],[178,66],[170,70],[160,70],[150,72],[140,72],[130,71],[120,73],[110,74],[100,76],[90,75],[80,73],[70,72],[65,70],[58,69],[52,68],[45,68],[40,66],[35,66],[32,62],[30,60],[35,58],[40,55],[42,48],[40,44],[35,42]],
+  // SE Asia islands
+  [[95,5],[100,0],[105,-4],[110,-7],[115,-8],[120,-9],[119,-5],[115,-2],[110,0],[105,0],[100,3]],
+  // Australia
+  [[114,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[135,-35],[138,-35],[140,-38],[146,-39],[150,-37],[153,-30],[153,-25],[147,-19],[145,-15],[142,-11],[137,-12],[135,-15],[132,-12],[128,-14],[124,-16],[122,-18],[118,-20]],
+  // Britain
+  [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51]],
+  // Japan
+  [[130,31],[133,34],[137,36],[140,37],[141,40],[141,44],[143,42],[141,39],[139,35],[136,34],[132,33]],
+  // New Zealand
+  [[167,-45],[174,-41],[178,-38],[175,-40],[170,-44]],
+];
+// Pins: [lon, lat, tile no]. Tile 3 (chess) has no single site, so no pin.
+const PINS = [[174.8,-41.3,1],[73.1,33.7,2],[67.0,24.9,4],[174.8,-41.3,5],[72.9,19.1,6],
+  [116.4,39.9,7],[51.5,25.3,8],[77.6,13.0,9],[174.8,-36.8,10],[-77,38.9,11],
+  [77.2,28.6,12],[44.2,15.4,13],[4.4,50.8,14],[116.4,39.9,15]];
+
+const gridLines = [];
+for (let lon = -120; lon <= 180; lon += 30) gridLines.push(`M${toX(lon).toFixed(1)} 0V${MH}`);
+for (let lat = 60; lat >= -40; lat -= 20) gridLines.push(`M0 ${toY(lat).toFixed(1)}H${MW}`);
+
+const taken = [];
+let pinSvg = '';
+for (const [lon, lat, n] of PINS) {
+  const bx = toX(lon), by = toY(lat);
+  // Wellington/Auckland pins sit at the map's right edge: try a few offsets
+  // and clamp inside the map so no pin renders half-cut, and keep pins apart.
+  const tries = [[0,0],[14,0],[-14,0],[0,-13],[14,-13],[-14,-13],[0,13],[14,13],[-14,13]];
+  let px = bx, py = by;
+  for (const [dx, dy] of tries) {
+    px = Math.min(Math.max(bx + dx, 8), MW - 8);
+    py = Math.min(Math.max(by + dy, 8), MH - 8);
+    if (!taken.some(([a, b]) => (px - a) ** 2 + (py - b) ** 2 < 15 * 15)) break;
+  }
+  taken.push([px, py]);
+  pinSvg += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})"><circle r="6.2" fill="${n <= 3 ? '#b3202a' : '#17181c'}" stroke="#fff" stroke-width="1.2"/><text y="3" text-anchor="middle" font-family="DejaVu Sans" font-weight="900" font-size="${n > 9 ? 6.6 : 7.8}" fill="#fff">${n}</text></g>`;
+}
+document.getElementById('worldmap').innerHTML = `
+  <path d="${gridLines.join('')}" stroke="#aebfca" stroke-width=".6"/>
+  ${CONTINENTS.map(poly => `<polygon points="${poly.map(([lo, la]) => `${toX(lo).toFixed(1)},${toY(la).toFixed(1)}`).join(' ')}" fill="#e9dcbf" stroke="#f7efd9" stroke-width=".7"/>`).join('')}
+  ${pinSvg}`;
+</script>
+</body>
+</html>
